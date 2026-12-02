@@ -7,7 +7,7 @@ Built and maintained by [Darrin Southern](https://www.linkedin.com/in/darrin-sou
 **Learn more:** the post [FileMaker Developer AI Coding Skill](https://www.cadenceux.com.au/post/filemaker-developer-ai-coding-skill), and [Lesson 02: FileMaker Reference Skills and Workflow Skills](https://www.cadenceux.com.au/academy/filemaker-reference-workflow-skills) in the free Train Your FileMaker AI Agent class.
 
 **Which skill to start with.** If you have Claris's FileMaker Agentic Development Kit (ADK),
-start with [cadenceux-dx](https://github.com/CadenceUX/cadenceux-dx-skill): it
+start with [fmp-dev-orchestrator](https://github.com/CadenceUX/fmp-dev-orchestrator-skill): it
 routes each task, ADK included, and checks that your skills, ADK and FileMaker Pro are current.
 This skill is the reference it calls on. Without ADK (FileMaker 26.0.3 or earlier, or a plain
 chat), this skill works on its own as your FileMaker Pro reference.
@@ -141,7 +141,7 @@ Part of the CadenceUX skill set, installed together from the
 | [goya-be-plugin](https://github.com/CadenceUX/goya-be-plugin-skill) | BaseElements plug-in |
 | [monkeybread-mbs-plugin](https://github.com/CadenceUX/monkeybread-mbs-plugin-skill) | MBS plug-in |
 | [beezwax-bbox-plugin](https://github.com/CadenceUX/beezwax-bbox-plugin-skill) | bBox plug-in |
-| [cadenceux-dx](https://github.com/CadenceUX/cadenceux-dx-skill) | Routing across the set |
+| [fmp-dev-orchestrator](https://github.com/CadenceUX/fmp-dev-orchestrator-skill) | Routing across the set |
 
 With Claris's FileMaker Agentic Development Kit (ADK) installed, schema, scripts and layouts are
 written to the file directly, so clipboard XML skills aren't needed.

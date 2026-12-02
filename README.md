@@ -4,6 +4,8 @@ A [Claude skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skil
 
 Built and maintained by [Darrin Southern](https://www.linkedin.com/in/darrin-southern/) from [CadenceUX](https://cadenceux.com.au).
 
+**Learn more:** the post [FileMaker Developer AI Coding Skill](https://www.cadenceux.com.au/post/filemaker-developer-ai-coding-skill), and [Lesson 02: FileMaker Reference Skills and Workflow Skills](https://www.cadenceux.com.au/academy/filemaker-reference-workflow-skills) in the free Train Your FileMaker AI Agent class.
+
 **Which skill to start with.** If you have Claris's FileMaker Agentic Development Kit (ADK),
 start with [cadenceux-dx](https://github.com/CadenceUX/cadenceux-dx-skill): it
 routes each task, ADK included, and checks that your skills, ADK and FileMaker Pro are current.

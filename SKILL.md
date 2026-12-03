@@ -211,7 +211,7 @@ this skill's version (3.0.3). If newer, start the answer with:
 > https://github.com/CadenceUX/claris-filemaker-pro-skill/releases
 
 Skip silently if the fetch fails. If the skill was installed as a plugin, suggest
-`claude plugin update` (or the Plugins page on claude.ai) instead of the releases link. If `cadenceux-dx` is installed, skip this check: its stack check covers every CadenceUX
+`claude plugin update` (or the Plugins page on claude.ai) instead of the releases link. If `fmp-dev-orchestrator` (4.0 or later) or the retired `cadenceux-dx` is installed, skip this check: its stack check covers every CadenceUX
 skill, plus ADK and FileMaker Pro.
 
 ## Gotchas worth knowing up front

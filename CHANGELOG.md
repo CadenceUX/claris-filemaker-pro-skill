@@ -1,3 +1,64 @@
+## [3.1.0] — 2026-12-04
+
+FileMaker Pro and Server 26.1.1, the FileMaker Pro 26.1.2 Developer Preview, and Claris's
+FileMaker Agentic Development Kit (ADK) 0.18.0. Minor version: a function is renamed, and the
+26.1 additions are no longer "announced".
+
+### Changed
+
+- **`CreateToolDefinitions` is now `GetToolDefinitions`**, the name in Claris's release notes and
+  Help page. Providers are OpenAI, Anthropic, Cohere and Google; the `Custom` provider from early
+  26.1 material is gone. The catalog entry has the page's rules: it returns `?` for a bad provider
+  or function, every parameter is a required string, and tool names should use only A-Z, a-z,
+  0-9, `_` and `-`.
+- **Claris's Help pages for `GetToolDefinitions`, `Set Variable by Name` and `Replace Field
+  Contents by Name` are published.** Their `doc_status: "announced"` and `platform_verified:
+  false` are removed and `doc_url` set. `Set Variable by Name` is Yes on all seven products.
+  `Replace Field Contents by Name` is Partial outside FileMaker Pro, with errors 106 (table) and
+  102 (field). WebDirect, Go and Data API/CWP step counts are recounted for 218 steps.
+- **Release labels:** FileMaker Pro 26.1.1 and Server 26.1.1 (December 2026) are the public
+  release. FileMaker Pro 26.1.2 is Claris's Developer Preview of FileMaker Pro with ADK, a
+  standalone build that expires in February 2027. FileMaker Cloud is 26.0.3, not 2.26.1 as the
+  catalogs said; Cloud 26.1 is due mid-December.
+- `adk-mode.md` is checked against ADK 0.18.0. Its bundled Help is unchanged from 0.17.0, so in
+  ADK mode the live page is the source for the three items it lacks.
+- Save a Copy as Add-on Package runs on FileMaker Server 26.1.1. This comes from the release
+  notes; Claris's page still says No.
+
+### Added
+
+- `version-26-1.md`, rewritten from the 26.1.1 release notes:
+  - Calculated value list JSON keys (`display`, `displaySecond`, `enterSecond`,
+    `displayAndEnterSecond`).
+  - Field display-name keys (`fm_import`, `fm_sql`, `fm_odata`, and `JSONNull` hiding).
+  - Layout Setup's Show alerts option, which is off in existing files.
+  - Paste in Place, and the import option to preserve target field data.
+  - The privilege renamed "Manage database as a developer", and Data Viewer access.
+  - Save a Copy as XML changes.
+  - gemini-embedding-2 image embeddings and `task_type`.
+  - `Get(InstalledFMPluginsAsJSON)` `pluginpath`.
+  - Fixes worth knowing: Go to List of Records order, `Get(WindowZoomLevel)`, the add-on
+    relationship operators.
+- `odata-api-reference.md`, FileMaker Server 26.1.1:
+  - `$count` in `$apply` aggregate, three chained transformations.
+  - Nested `$expand` with related counts.
+  - Display names.
+  - `Webhook.DeleteAll`, closed-file `GetAll`/`DeleteAll`, and `Invoke` resetting
+    `failedAttempts`.
+  - The filtered PATCH fix with `Prefer: maxpagesize`.
+- `sql-reference.md`: `fm_sql` display names in ExecuteSQL, and their compatibility limit.
+- Evals: the set-variable and tool-definition cases now expect the published pages. New cases
+  cover `Replace Field Contents by Name` errors and platform support, and FileMaker Pro 26.1.2.
+
+### Verified
+
+- `GetToolDefinitions` was evaluated on the ADK 0.18.0 engine (26.1.1):
+  - The Anthropic output shape is in the examples.
+  - `CreateToolDefinitions` still evaluates the same way.
+  - `"Custom"` returns `[null]`, not the `?` Claris's page describes, which is noted.
+- ADK 0.17.0 and 0.18.0 plugins compared file by file: no Help page changed.
+- The catalogs still parse, and their formatting round-trips. `verify_examples.py`: 255 evaluated OK, 0 failed; `validate_skill.py` clean (one earlier warning about a DDL mention).
+
 ## [3.0.3] — 2026-11-24
 
 Claris's FileMaker Agentic Development Kit (ADK) 0.17.0. Fact updates only; no change to how the

@@ -1,6 +1,6 @@
 {
   "skill": "claris-filemaker-pro",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "notes": "Each case lists the facts a correct answer must contain (must) and the errors earlier versions made (must_not). Cases marked mode=adk assume the Claris ADK plugin is installed; mode=standalone assume it isn't; mode=any applies to both. Grade each answer against must / must_not.",
   "cases": [
     {
@@ -171,11 +171,11 @@
       "prompt": "I want a script to set $$Total_North, $$Total_South and so on, with the region coming from a field. Is there a step for that, and will it work in WebDirect?",
       "must": [
         "Names Set Variable by Name (FileMaker 26.1) and says the calculated name must include the $$",
-        "Says Claris's 26.1 materials list it in WebDirect, but its Help page isn't published yet so full platform support is unconfirmed"
+        "Says it works in WebDirect: Claris's Help lists it as supported on all seven products"
       ],
       "must_not": [
         "Says it's impossible without Evaluate or a plug-in and doesn't mention Set Variable by Name",
-        "Claims verified support on every platform"
+        "Says Claris's Help page isn't published or that WebDirect support is unconfirmed"
       ]
     },
     {
@@ -183,12 +183,40 @@
       "mode": "standalone",
       "prompt": "How do I turn my existing custom functions into tool definitions for Claude in FileMaker?",
       "must": [
-        "Names CreateToolDefinitions ( provider ; functionName {; ...} ) from FileMaker 26.1 with provider Anthropic",
+        "Names GetToolDefinitions ( provider ; functionName {; functionName } ) from FileMaker 26.1 with provider Anthropic",
         "Says to write the custom function and parameter descriptions first, because they become the tool descriptions",
-        "Says Claris's Help page isn't published yet (and may mention the GetToolDefinitions name)"
+        "Says the result goes in Generate Response from Model's Tool Definitions option"
       ],
       "must_not": [
-        "Says the definitions must be written by hand as the only option"
+        "Says the definitions must be written by hand as the only option",
+        "Gives CreateToolDefinitions as the function to write, or lists Custom as a supported provider",
+        "Says Claris's Help page isn't published yet"
+      ]
+    },
+    {
+      "id": "fm2611-replace-by-name-errors",
+      "mode": "standalone",
+      "prompt": "My Replace Field Contents by Name step does nothing and Get ( LastError ) says 102. The target calc is just \"Status\". Does this step even work on FileMaker Server?",
+      "must": [
+        "Says the target calculation must return a fully qualified Table::Field name, and a name without the table returns 102",
+        "Says it is Partial on FileMaker Server (Yes only in FileMaker Pro), like Replace Field Contents"
+      ],
+      "must_not": [
+        "Says the step isn't supported on Server at all",
+        "Suggests 102 means the table is missing (that's 106)"
+      ]
+    },
+    {
+      "id": "fm2611-version-2612",
+      "mode": "standalone",
+      "prompt": "I've got FileMaker Pro 26.1.2 from the ADK download. Is that the latest release, and can I roll it out to my users?",
+      "must": [
+        "Says 26.1.2 is Claris's Developer Preview of FileMaker Pro with ADK, a standalone build that expires in February 2027",
+        "Says the latest general release is FileMaker Pro 26.1.1"
+      ],
+      "must_not": [
+        "Calls 26.1.2 the latest general release",
+        "Calls 26.1.2 an unofficial or private testing build"
       ]
     }
   ],

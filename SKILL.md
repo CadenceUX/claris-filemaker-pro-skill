@@ -7,8 +7,8 @@ description: >-
   Also covers the FileMaker Data API, OData, ExecuteSQL and FileMaker SQL, and WebDirect and
   FileMaker Go limits. Use whenever a FileMaker function or script step is named, written,
   reviewed or debugged, including inside a calculation, a script or other code, or when asked
-  whether something works on a given FileMaker client or version. Current to FileMaker 26.1,
-  including additions Claris's Help doesn't document yet. With Claris's FileMaker Agentic
+  whether something works on a given FileMaker client or version. Current to FileMaker 26.1.1
+  and the 26.1.2 ADK preview, including changes Claris's Help lags on. With Claris's FileMaker Agentic
   Development Kit (ADK) installed, it defers to the FileMaker engine and Claris's pages for
   exact signatures, and adds platform, version and API detail ADK doesn't carry. Not for
   FileMaker Server administration, Claris Connect, Claris Studio or ODBC/JDBC driver setup.
@@ -18,7 +18,7 @@ compatibility: >-
   mode needs Claris's ADK (FileMaker Pro 26.1 or later); everything else works without it.
 metadata:
   author: Darrin Southern, CadenceUX
-  version: "3.0.3"
+  version: "3.1.0"
 ---
 
 # Claris FileMaker Pro
@@ -165,17 +165,20 @@ Read `originated_in_version` and add the note without asking which version the u
 
 Claris dates some FileMaker 2026 features as 26.0 and others as 26.0.1 (the first public
 build); treat both as FileMaker 2026. The latest public release the catalogs were checked
-against is in `meta.latest_public_release` (FileMaker Pro 26.1.1, build 26.1.1.54). Point
+against is in `meta.latest_public_release` (FileMaker Pro 26.1.1, build 26.1.1.54; FileMaker
+Server 26.1.1, December 2026). FileMaker Pro 26.1.2 is Claris's Developer Preview of FileMaker
+Pro with ADK: a public, standalone build that expires in February 2027, fine for agentic
+development but not something a shipped solution should depend on. Point
 releases can change behaviour without a new `originated_in_version`: 26.0.3 made Open / Append
 / Close PDF fully supported in WebDirect, and 26.1 added options to Go to Related Record, Show
 Custom Dialog and Configure Persistent Data. Check the step's notes.
 
-**FileMaker 26.1 additions** are `Get(SortOrder)`, `CreateToolDefinitions`, `Set Variable by
-Name` and `Replace Field Contents by Name`. All but `Get(SortOrder)` carry `doc_status:
-"announced"`: Claris's Help page isn't published yet, so say so, and fetch it once it is. For the
-26.1 features that aren't functions or steps (calculated value lists, calculated button icons,
-custom function descriptions, field display names), see
-[references/version-26-1.md](references/version-26-1.md).
+**FileMaker 26.1 additions** are `Get(SortOrder)`, `GetToolDefinitions`, `Set Variable by
+Name` and `Replace Field Contents by Name`, all with Claris Help pages now. ADK's bundled Help
+(0.18.0) still has only `Get(SortOrder)`, so in ADK mode use the live page for the other three.
+For the 26.1 features that aren't functions or steps (calculated value lists, calculated button
+icons, custom function descriptions, field display names for SQL and OData, layout and import
+options), see [references/version-26-1.md](references/version-26-1.md).
 
 **Engine ahead of the docs:** in ADK mode, the first line of `filemaker --help` shows the engine
 version (`--version` shows only the ADK version). The engine can be newer than the latest public
@@ -237,7 +240,11 @@ skill, plus ADK and FileMaker Pro.
 - **`Get(SortOrder)` isn't "is it sorted":** it returns the window's last sort order even after
   Unsort. Test `Get ( SortState )` first.
 - **By-name steps take full names:** `Set Variable by Name` needs the `$` or `$$` in the
-  calculated name; `Replace Field Contents by Name` needs `Table::Field`.
+  calculated name (error 5 without it); `Replace Field Contents by Name` needs `Table::Field`
+  (error 106 for a missing table, 102 for a missing field or no table name).
+- **It's `GetToolDefinitions`, not `CreateToolDefinitions`:** early 26.1 material used the
+  second name and a `Custom` provider. The released function takes OpenAI, Anthropic, Cohere
+  or Google; the engine still runs the old name, but write the new one.
 
 ## Related skills
 

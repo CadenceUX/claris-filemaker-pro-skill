@@ -3,11 +3,14 @@
 Read this file when Claris's FileMaker Agentic Development Kit (ADK) is present (see SKILL.md →
 Mode). In ADK mode this skill is **not** the authority on function or script step facts. The
 FileMaker engine and Claris's own page are. This skill adds what they don't carry: platform
-support as data, version awareness, the FileMaker 26.1 additions ADK's bundled Help doesn't
-document yet, the Data API / OData / WebDirect / Go / SQL references, and engine-tested patterns.
+support as data, version awareness, the FileMaker 26.1 changes ADK's bundled Help doesn't
+carry, the Data API / OData / WebDirect / Go / SQL references, and engine-tested patterns.
 
-*Checked against ADK 0.17.0 (November 2026), whose engine reports FileMaker 26.1.1. ADK runs on
-macOS and 64-bit Windows, and works with FileMaker Pro 26.1 or later; files hosted on FileMaker Server need 26.1.1 or later. For
+*Checked against ADK 0.18.0 (December 2026, the public release), whose engine reports FileMaker
+26.1.1. Claris ships it with the FileMaker Pro 26.1.2 Developer Preview, a standalone build that
+expires in February 2027. ADK works with FileMaker Pro 26.1 or later; files hosted on FileMaker
+Server need 26.1.1 or later. Claris publishes ADK installers for macOS and 64-bit Windows; its
+release notes say the Windows Developer Preview of FileMaker Pro follows later in December. For
 which ADK you have and whether it's current, run `adk doctor`.*
 
 ---
@@ -45,20 +48,20 @@ those as ADK mode too, and suggest updating to the current ADK from Claris.
 
 ## 2. The 26.1 gap in ADK's bundled Help
 
-ADK's engine knows every FileMaker 26.1 addition. Its bundled Help, like Claris's live Help,
-has a page for `Get(SortOrder)` only (bundled since ADK 0.17.0; ADK 0.16.0 had none). Answer
-the others from this skill's catalogs, which mark them `doc_status: "announced"` while no Claris
-page exists:
+ADK's engine knows every FileMaker 26.1 addition. Claris's **live** Help now has pages for all
+four new items, but ADK's **bundled** Help (0.18.0, the same 1,113 pages as 0.17.0) has only
+`Get(SortOrder)`. For the others, fetch the live page by slug (step 3) or use this skill's
+catalogs, which carry the live pages' content:
 
 | 26.1 addition | Where it is |
 |---|---|
-| `Get(SortOrder)` | Claris's page, bundled in ADK 0.17.0 or later and live; also `function-catalog.json` |
-| `CreateToolDefinitions` (the dialog also accepts `GetToolDefinitions`) | `function-catalog.json` |
-| `Set Variable by Name`, `Replace Field Contents by Name` | `script-steps-catalog.json` |
-| Go to Related Record by calculation, self-closing Show Custom Dialog, Configure Persistent Data delete by `Char ( 9249 )`, Perform Find by Natural Language options | the steps' `notes` |
+| `Get(SortOrder)` | Bundled since ADK 0.17.0, and live; also `function-catalog.json` |
+| `GetToolDefinitions` (early material said `CreateToolDefinitions`; the engine runs both) | Live page `gettooldefinitions`; `function-catalog.json` |
+| `Set Variable by Name`, `Replace Field Contents by Name` | Live pages; `script-steps-catalog.json` |
+| Go to Related Record by calculation, self-closing Show Custom Dialog, Configure Persistent Data delete by `Char ( 9249 )`, Perform Find by Natural Language options, Save a Copy as Add-on Package on Server | the steps' `notes`; Claris's pages for these steps haven't all been updated |
 
-For an `announced` entry, confirm the step's options with `filemaker help script steps "<name>"`
-and say there's no Claris Help page yet.
+Bundled pages can lag the live site: when a bundled page and the live page disagree, the live
+page wins and the bundled one is stale. Say which one you used.
 
 ## 3. Look up the Claris page by slug
 
@@ -123,8 +126,8 @@ The engine roster can be **ahead of Claris's documentation and release material*
 engine also knows `Execute URL` and `Validate Scripts`, which no Claris document mentions. When a
 user asks about a step:
 
-- in the engine **and** the docs or this catalog: answer normally (for `announced` entries, add
-  that Claris's Help page isn't published yet);
+- in the engine **and** the docs or this catalog: answer normally (for any `announced` entry,
+  add that Claris's Help page isn't published yet);
 - in the engine, **not** in either: you MUST say it exists in this engine build but is
   undocumented and probably pre-release (not safe to ship in a solution yet); give only what
   `help` shows; don't invent behaviour;

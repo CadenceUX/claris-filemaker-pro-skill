@@ -1,8 +1,8 @@
 # FileMaker WebDirect — Reference
 
 Verified against the live `webdirect-guide` (40 pages) on 2026-07-25 and the per-step
-Compatibility tables on **2026-10-02** (FileMaker 26.0.3); FileMaker 26.1 additions below
-checked on 2026-11-18.
+Compatibility tables on **2026-10-02** (FileMaker 26.0.3); FileMaker 26.1 steps from their
+Claris Help pages and the 26.1.1 release notes, checked on 2026-12-04.
 
 WebDirect runs a hosted custom app in a browser. It resembles FileMaker Pro but is **not**
 feature-equivalent — the differences below are the ones that break layouts and scripts.
@@ -20,12 +20,12 @@ feature-equivalent — the differences below are the ones that break layouts and
 
 ## Script step support — measured
 
-Of the **216** script steps, under `WebDirect`:
+Of the **218** script steps, under `WebDirect`:
 
 | | Count |
 |---|---|
-| Fully supported (Yes) | 106 |
-| **Partial** | 35 |
+| Fully supported (Yes) | 107 |
+| **Partial** | 36 |
 | **Not supported (No)** | 75 |
 
 Per-step truth is in `script-steps-catalog.json` → `platform_exceptions.WebDirect`. Absent means
@@ -49,10 +49,10 @@ and `Delete Portal Row`.
 Partial.
 
 **FileMaker 26.1** brings its new dynamic steps to WebDirect in the same release:
-`Set Variable by Name`, `Replace Field Contents by Name` and Go to Related Record by
-calculation (Claris's 26.1 release materials; the steps' Help pages aren't published yet, so the
-counts above still cover the 216 documented steps). Also in 26.1: a single unlabelled checkbox
-and a clipped-content indicator with an expander. Claris certified WebDirect against WCAG 2.2
+`Set Variable by Name` (Yes), `Replace Field Contents by Name` (Partial, like Replace Field
+Contents) and Go to Related Record by calculation. Also in 26.1: a single unlabelled checkbox and
+a clipped-content indicator; WebDirect in FileMaker Server 26.1.1 adds a field expander and
+indicator for fields that expand, and scroll bars on custom dialogs whose content doesn't fit. Claris certified WebDirect against WCAG 2.2
 Level AA, for WebDirect in FileMaker Server 26.0.2 and later; say "certified against WCAG 2.2
 Level AA", not "fully compliant".
 

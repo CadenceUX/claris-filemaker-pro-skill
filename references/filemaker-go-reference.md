@@ -18,12 +18,12 @@ authoring tool**.
 
 ## Script step support — measured
 
-Of the **216** script steps, under `Go`:
+Of the **218** script steps, under `Go`:
 
 | | Count |
 |---|---|
-| Fully supported (Yes) | 154 |
-| **Partial** | 20 |
+| Fully supported (Yes) | 155 |
+| **Partial** | 21 |
 | **Not supported (No)** | 42 |
 
 Per-step truth is in `script-steps-catalog.json` → `platform_exceptions.Go`.

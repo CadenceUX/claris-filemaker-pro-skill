@@ -3,19 +3,19 @@
   "description": "Canonical catalog of all FileMaker Pro script steps, organised by category. Use this for prototype/syntax lookups before fetching live docs. doc_url points to the authoritative Claris Help Centre page for each step.",
   "help_centre": "https://help.claris.com/markdown/en/pro-help/script-steps-reference.md",
   "version": "FileMaker Pro 26.1 / Claris 2026",
-  "last_updated": "2026-11 (v3.0.0 — FileMaker 26.1: two new steps, Go to Related Record by calculation, self-closing Show Custom Dialog, Configure Persistent Data delete by Char(9249), Perform Find by Natural Language options; 216 documented steps re-derived from live pages)",
+  "last_updated": "2026-12 (v3.1.0 — FileMaker 26.1.1: Claris's Help pages for Set Variable by Name and Replace Field Contents by Name published, with platform support; Go to Related Record by calculation layout options; Insert Embedding and Perform Semantic Find gemini-embedding-2 options; Save a Copy as XML default options. v3.0.0 — two new steps, 26.1 step changes, 216 documented steps re-derived from live pages)",
   "update_instructions": "Re-fetch https://help.claris.com/markdown/en/pro-help/script-steps-reference.md and compare category listings. Add new steps, update slugs, bump last_updated.",
   "note": "Syntax uses [] for required fields/options and {} for optional. Steps marked platform list restrictions (Pro, Server, Go, WebDirect, Cloud).",
   "step_count": 218,
   "last_known_fm_version": "26.1",
-  "verified_on": "2026-11-18",
+  "verified_on": "2026-12-04",
   "platform_encoding": "Delta-encoded. `platform_exceptions` lists ONLY products where the step is not fully supported, keyed Pro/Go/WebDirect/Server/Cloud/DataAPI/CWP with values No or Partial. ABSENT platform_exceptions means Yes on all seven. 'No' = step is skipped and returns error 3 (Command is unavailable); 'Partial' = performed but one or more features differ (see the step's Notes).",
   "os_restriction_note": "`os_restriction` is a desktop-OS limit (macOS only / Windows only) and is orthogonal to `platform_exceptions`, which is the client/host matrix.",
   "verification_method": "Every entry re-derived from its live help.claris.com markdown page (## Compatibility, ## Originated in version). Roster determined structurally: set-dictionary is a real script step that Claris mislabels as topic_type: conceptual, so a topic_type sweep alone undercounts by one.",
-  "latest_public_release": "26.1.1 (FileMaker Pro 26.1.1, build 26.1.1.54; FileMaker Server 26.1.1; FileMaker Cloud 2.26.1 — checked 2026-11-18)",
-  "prerelease_note": "FileMaker builds newer than latest_public_release (for example the engine shipped with ADK, or a testing build of FileMaker Pro) are pre-release. A script step the engine knows but this catalog and Claris's docs do not is undocumented and probably pre-release.",
-  "documented_step_count": 216,
-  "doc_status_note": "Entries with doc_status 'announced' (Set Variable by Name, Replace Field Contents by Name) are FileMaker 26.1 steps known to the engine with no Claris Help page yet; platform_verified false means their platform_exceptions are not yet confirmed, so do not read the absence of platform_exceptions as 'Yes everywhere' for them.",
+  "latest_public_release": "26.1.1 (FileMaker Pro 26.1.1, build 26.1.1.54, November 2026; FileMaker Server 26.1.1, December 2026; FileMaker Cloud 26.0.3, with Cloud 26.1 due mid-December 2026 — checked 2026-12-04)",
+  "prerelease_note": "FileMaker builds newer than latest_public_release are not general releases. FileMaker Pro 26.1.2 is Claris's public Developer Preview of FileMaker Pro with the Agentic Development Kit (ADK): a standalone install beside other copies that expires in February 2027. Fine for agentic development; don't make a shipped solution depend on it. The engine shipped with ADK 0.18.0 reports 26.1.1. A function or script step the engine knows but this catalog and Claris's docs do not is undocumented and probably pre-release.",
+  "documented_step_count": 218,
+  "doc_status_note": "Entries with doc_status 'announced' have no Claris Help page yet; platform_verified false means their platform_exceptions are not yet confirmed, so do not read the absence of platform_exceptions as 'Yes everywhere' for them. As of 2026-12-04 no step is announced.",
   "engine_only_steps": "The 26.1.1 engine also knows Execute URL and Validate Scripts, which appear in no Claris documentation or 26.1 release material: treat them as undocumented and pre-release."
  },
  "categories": [
@@ -160,11 +160,9 @@
      "syntax": "Set Variable by Name [ Name: <calculation> ; Value: <calculation> ; Repetition: <calculation> ]",
      "purpose": "Creates or sets a local ($) or global ($$) variable whose name comes from a calculation",
      "slug": "set-variable-by-name",
-     "doc_url": null,
+     "doc_url": "https://help.claris.com/markdown/en/pro-help/set-variable-by-name.md",
      "originated_in_version": "26.1",
-     "doc_status": "announced",
-     "platform_verified": false,
-     "notes": "The Name calculation must return the full name including $ or $$. Replaces branching or repeated Set Variable steps when the target variable is decided at runtime. Claris's 26.1 materials say it works in WebDirect as well as FileMaker Pro; full platform support is unverified until Claris publishes its Help page. Announced for FileMaker 26.1 and known to the 26.1.1 engine; no Claris Help page yet (checked 2026-11-18). Re-check the live page once Claris publishes it."
+     "notes": "The Name calculation must return the full name, starting with $ (local) or $$ (global); unlike Set Variable, the step doesn't add the $ for you. An empty name, a name without $ or $$, or a prefix with no valid name after it returns error 5 (Command is invalid) and sets nothing. Creates the variable if it doesn't exist. Repetition defaults to 1. Replaces branching or repeated Set Variable steps when the target variable is decided at runtime, for example from a counter, a table name or JSON keys. Supported on all seven products (Claris Help, checked 2026-12-04)."
     },
     {
      "name": "Install OnTimer Script",
@@ -337,7 +335,7 @@
     },
     {
      "name": "Go to Related Record",
-     "syntax": "Go to Related Record [ Show only related records ; From table: \"TableOccurrence\" | Table by Calculation: <calculation returning a table occurrence name> ; Using layout: \"LayoutName\" ]",
+     "syntax": "Go to Related Record [ Show only related records ; From table: \"TableOccurrence\" | Table by Calculation: <calculation returning a table occurrence name> ; Using layout: \"LayoutName\" | current layout | layout by calculation ]",
      "purpose": "Goes to a related record via a relationship, optionally filtering to related records only",
      "slug": "go-to-related-record",
      "doc_url": "https://help.claris.com/markdown/en/pro-help/go-to-related-record.md",
@@ -350,7 +348,7 @@
       "DataAPI": "Partial",
       "CWP": "Partial"
      },
-     "notes": "FM 26.1+: 'Table by Calculation' picks the source table occurrence at runtime, replacing chains of conditional Go to Related Record steps; Claris's 26.1 materials say this works in WebDirect too."
+     "notes": "FM 26.1+: 'Table by Calculation' picks the source table occurrence at runtime, replacing chains of conditional Go to Related Record steps; with it, the record shows on the current layout or a layout named by calculation (26.1.1 release notes). Claris's 26.1 materials say it works in WebDirect too. Claris's Help page for this step hadn't been updated for 26.1 when checked (2026-12-04)."
     },
     {
      "name": "Go to Portal Row",
@@ -671,11 +669,17 @@
      "syntax": "Replace Field Contents by Name [ With dialog: On/Off ; Specify target field: <calculation returning Table::Field> ; Current contents / Serial numbers / Calculated result ]",
      "purpose": "Replaces values in a field chosen by a calculation, across every record in the found set",
      "slug": "replace-field-contents-by-name",
-     "doc_url": null,
+     "doc_url": "https://help.claris.com/markdown/en/pro-help/replace-field-contents-by-name.md",
      "originated_in_version": "26.1",
-     "doc_status": "announced",
-     "platform_verified": false,
-     "notes": "The target calculation must return a fully qualified Table::Field name; with Specify target field off, the active field is used. With dialog Off and no replace option chosen, the step fails. Serial-number options mirror Replace Field Contents. Claris's 26.1 materials say it works in WebDirect as well as FileMaker Pro; full platform support is unverified until Claris publishes its Help page. Announced for FileMaker 26.1 and known to the 26.1.1 engine; no Claris Help page yet (checked 2026-11-18). Re-check the live page once Claris publishes it."
+     "notes": "Specify target field is a calculation returning a fully qualified Table::Field name. A table that doesn't exist returns error 106 (Table is missing); a missing field, or a result without a table name, returns 102 (Field is missing). Options mirror Replace Field Contents: current contents, serial numbers (Entry Options or custom values, optionally updating Entry Options), calculated result, and Perform auto-enter options. Changes every record in the found set and can't be undone. Partial support outside FileMaker Pro follows Replace Field Contents (see that step's notes). Claris Help, checked 2026-12-04.",
+     "platform_exceptions": {
+      "Go": "Partial",
+      "WebDirect": "Partial",
+      "Server": "Partial",
+      "Cloud": "Partial",
+      "DataAPI": "Partial",
+      "CWP": "Partial"
+     }
     },
     {
      "name": "Relookup Field Contents",
@@ -1161,7 +1165,7 @@
      "syntax": "Go to List of Records [Layout; Record IDs]",
      "purpose": "Goes to a layout and returns the found set specified by a list of record IDs. Accepts a carriage-return-separated value list, a JSON array of record IDs as strings or numbers, or a JSON array of objects with recordId keys.",
      "originated_in_version": "22.0",
-     "notes": "Goes to a layout and makes the found set exactly the given record IDs, in that order. Record IDs: a return-delimited list, a JSON array of numbers or strings, or a JSON array of objects with a recordId key (the format Perform Semantic Find and Execute FileMaker Data API return). Ranges like 21-23 work in lists and JSON string arrays. Missing IDs are ignored, and the step returns 101 or 401. Pairs with GetRecordIDsFromFoundSet. Can show the records in a new window. WebDirect: Partial (see platform_exceptions).",
+     "notes": "Goes to a layout and makes the found set exactly the given record IDs, in that order. Record IDs: a return-delimited list, a JSON array of numbers or strings, or a JSON array of objects with a recordId key (the format Perform Semantic Find and Execute FileMaker Data API return). Ranges like 21-23 work in lists and JSON string arrays. Missing IDs are ignored, and the step returns 101 or 401. Pairs with GetRecordIDsFromFoundSet. Can show the records in a new window. WebDirect: Partial (see platform_exceptions). Before 26.1.1 the step didn't sort records in the order of the record IDs in the list; 26.1.1 fixes it.",
      "doc_url": "https://help.claris.com/markdown/en/pro-help/go-to-list-of-records.md",
      "platform_exceptions": {
       "Pro": "Partial",
@@ -1620,7 +1624,7 @@
      "slug": "save-a-copy-as-xml",
      "doc_url": "https://help.claris.com/markdown/en/pro-help/save-a-copy-as-xml.md",
      "originated_in_version": "18.0",
-     "notes": "Same output as Tools > Save a Copy as XML; needs full access. Specify options as JSON accepts catalogs_included (array of catalog names), include_details, split_catalogs (true = one XML file per catalog, Destination file becomes a folder, standalone_binarydata forced true, LibraryCatalog ignored) and standalone_binarydata. Bad JSON returns error 878. The XML format can change between releases — compare files saved by the same version.",
+     "notes": "Same output as Tools > Save a Copy as XML; needs full access. Specify options as JSON accepts catalogs_included (array of catalog names), include_details, split_catalogs (true = one XML file per catalog, Destination file becomes a folder, standalone_binarydata forced true, LibraryCatalog ignored) and standalone_binarydata. Bad JSON returns error 878. The XML format can change between releases — compare files saved by the same version. FM 26.1.1+: the default Specify options as JSON calculation builds catalogs_included with List. The XML now also keeps layout view settings (WindowState in Metadata), Kiosk mode, the default layout and open-to-layout setting, and table views; images in layout object styles are referenced from LibraryCatalog rather than embedded, unless each object's binary data is saved under its node. Summary.xml's FMPReport type is XMLv2_Summary.",
      "platform_exceptions": {
       "Go": "No",
       "WebDirect": "No",
@@ -2404,12 +2408,11 @@
      "platform_exceptions": {
       "Go": "No",
       "WebDirect": "No",
-      "Server": "No",
       "Cloud": "No",
       "DataAPI": "No",
       "CWP": "No"
      },
-     "notes": "Saves the file in the window as an add-on package. Replace UUIDs generates new UUIDs for every element first and can't be undone."
+     "notes": "Saves the file in the window as an add-on package. Replace UUIDs generates new UUIDs for every element first and can't be undone. FM Server 26.1.1+: runs in scripts run by FileMaker Server (Perform Script on Server or a schedule) and saves the add-on in the CreatedAddons folder in the host's Documents folder; earlier servers skip it with error 3. From the 26.1.1 release notes: Claris's Help page still says No for Server (checked 2026-12-04). Installing an add-on still happens in FileMaker Pro."
     },
     {
      "name": "Send Mail",
@@ -2755,14 +2758,15 @@
      "purpose": "Generates an embedding vector and stores it in a container field",
      "slug": "insert-embedding",
      "doc_url": "https://help.claris.com/markdown/en/pro-help/insert-embedding.md",
-     "originated_in_version": "21.0"
+     "originated_in_version": "21.0",
+     "notes": "FM 26.1.1+: with Google's gemini-embedding-2 model, image embeddings work for AVIF, BMP, GIF, HEIC, JPEG, PNG and WebP files under 100 MB, and Parameters accepts task_type (or taskType) for the embedding task, such as semantic similarity, classification or clustering."
     },
     {
      "name": "Insert Embedding in Found Set",
      "purpose": "Insert embedding vectors for all records in the current found set.",
      "syntax": "Insert Embedding in Found Set [ Account Name: <name> ; Embedding Model: <model> ; Source Field: <field> ; Target Field: <field> ; Replace target contents ; Continue on error ; Show summary ; Parameters: <json> ]",
      "doc_url": "https://help.claris.com/markdown/en/pro-help/insert-embedding-in-found-set.md",
-     "notes": "Parameters JSON keys: MaxRecPerCall (default 20, max 500), MaxRetryPerWorker (5), MaxWaitPerRetry (60000 ms, OpenAI only), TruncateTokenLimit (8185), TruncateEnabled (1), RetryOnError (0). RetryOnError overrides the Continue on error option.",
+     "notes": "Parameters JSON keys: MaxRecPerCall (default 20, max 500), MaxRetryPerWorker (5), MaxWaitPerRetry (60000 ms, OpenAI only), TruncateTokenLimit (8185), TruncateEnabled (1), RetryOnError (0). RetryOnError overrides the Continue on error option. FM 26.1.1+: with Google's gemini-embedding-2 model, image embeddings work for AVIF, BMP, GIF, HEIC, JPEG, PNG and WebP files under 100 MB, and Parameters accepts task_type (or taskType) for the embedding task, such as semantic similarity, classification or clustering.",
      "originated_in_version": "21.0",
      "slug": "insert-embedding-in-found-set"
     },
@@ -2805,7 +2809,7 @@
      "purpose": "Finds the top K records most semantically similar to a query embedding vector",
      "slug": "perform-semantic-find",
      "doc_url": "https://help.claris.com/markdown/en/pro-help/perform-semantic-find.md",
-     "notes": "Query by: Natural language (Text — embedded by the model), Vector data (an embedding as container data), or Image (container data, embedded by the model). Return count defaults to 10. Optional cosine similarity condition/value (-1 to 1). Save result writes a JSON array of record IDs with cosine similarity, highest first. Query and stored vectors must come from the same model with the same dimensions.",
+     "notes": "Query by: Natural language (Text — embedded by the model), Vector data (an embedding as container data), or Image (container data, embedded by the model). Return count defaults to 10. Optional cosine similarity condition/value (-1 to 1). Save result writes a JSON array of record IDs with cosine similarity, highest first. Query and stored vectors must come from the same model with the same dimensions. FM 26.1.1+: with Google's gemini-embedding-2 model, image embeddings work for AVIF, BMP, GIF, HEIC, JPEG, PNG and WebP files under 100 MB, and Parameters accepts task_type (or taskType) for the embedding task, such as semantic similarity, classification or clustering.",
      "originated_in_version": "21.0"
     },
     {

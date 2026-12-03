@@ -12,7 +12,8 @@
   - Error codes
   - When to fetch live
 
-Verified against the live `odata-guide` (57 pages) on **2026-07-25**, FileMaker 26.
+Verified against the live `odata-guide` (57 pages) on **2026-07-25**, FileMaker 26; FileMaker
+Server 26.1.1 changes added from Claris's release notes on **2026-12-04**.
 
 FileMaker supports OData at the **intermediate conformance level**, with documented exceptions
 (see *Not supported* below). OData needs **no layouts** — it addresses tables directly, unlike
@@ -73,11 +74,11 @@ Access must be enabled per file, and the file hosted for OData access.
 |---|---|---|
 | `$filter` | Filter records by expression; only rows evaluating true are returned | ISO 8601 date/time/timestamp; offsets relative to the **server's** time zone. Quote field names containing spaces or underscores in double quotes. |
 | `$select` | Return only named fields | |
-| `$expand` | Include related records | `?$expand=Orders` |
+| `$expand` | Include related records | `?$expand=Orders`. FMS 26.1.1+: nested `$expand`, and `$count=true` inside it returns related record counts |
 | `$orderby` | Sort the result set | |
 | `$top` / `$skip` | Page through results — take / omit N | Usable alone or together |
 | `$count` | Return the number of records | |
-| `$apply` | Aggregation and grouping transformations | |
+| `$apply` | Aggregation and grouping transformations | FMS 26.1.1+: `$count` in the `aggregate` function, and up to three chained transformations. Ignored in `$crossjoin` before 26.1.1 |
 
 Example: `/fmi/odata/v4/ContactMgmt/Contacts?$filter=Title eq 'Manager' or startswith(Title,'Admin')`
 
@@ -148,8 +149,8 @@ and call it.
 
 Per-step OData support is not tracked separately — the `Custom Web Publishing` (CWP) column in
 `script-steps-catalog.json` covers the web-publishing context, and `DataAPI` covers the Data
-API. Of the 216 script steps, **99 are unsupported and 26 partial** under `DataAPI`; **91
-unsupported and 26 partial** under `CWP`. Read `platform_exceptions` on the individual step.
+API. Of the 218 script steps, **99 are unsupported and 27 partial** under `DataAPI`; **91
+unsupported and 27 partial** under `CWP`. Read `platform_exceptions` on the individual step.
 
 **FM 26 change:** `Export Field Contents` is now supported in FileMaker Server, Data API and
 OData contexts.
@@ -161,6 +162,22 @@ OData contexts.
 - 26.0.1: `$metadata` includes table and field **comments** and field **AI annotations**.
 - 26.0.1: a number field holding `?` now returns `null` (was invalid JSON); text that looks like a timestamp stays text.
 - 26.0.2 (Cloud): decimals written through OData are no longer rounded to six significant figures.
+- **FileMaker Server 26.1.1 (December 2026):**
+  - `$apply`: `$count` in `aggregate`, up to three chained transformations; `groupby` with
+    `@count=true` now counts groups (it counted only the first group).
+  - `$expand`: nested expands, and `$count=true` for related record counts.
+  - **Field display names:** a field's `fm_odata` display name (Advanced Options for Field, FileMaker
+    Pro 26.1.1) is used in responses and accepted in requests.
+  - **Webhooks:** `Webhook.DeleteAll` deletes every webhook for a database. `Webhook.GetAll` and
+    `Webhook.DeleteAll` work while the database is closed, if the credentials match the account that
+    created the webhooks; every other webhook call needs the file open. A successful
+    `Webhook.Invoke(id)` resets `failedAttempts`, re-enabling a webhook that hit `maxFailedAttempts`.
+  - **PATCH fix:** a filtered PATCH updated every matching record even when fewer should change. It
+    now honours `Prefer: maxpagesize=<n>` and answers `Preference-Applied: maxpagesize`. On older
+    servers, don't rely on a filtered PATCH to limit its own scope.
+  - Fixes: `$orderby` in `$crossjoin` failed; POST responses included summary field contents; POST
+    rounded decimals to six significant digits (on Server); OData was slow alongside a long-running
+    OData call on the same table.
 
 ## Error codes
 

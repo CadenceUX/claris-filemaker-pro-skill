@@ -171,6 +171,11 @@ CREATE TABLE "_EMPLOYEE" (ID INT PRIMARY KEY, "_FIRSTNAME" VARCHAR(20), "_LASTNA
 - Subqueries are supported (`IN ( SELECT … )`, `EXISTS`, `= ANY`, `> ALL`)
 - No INSERT / UPDATE / DELETE in ExecuteSQL (ODBC/JDBC and OData only)
 - `RIGHT OUTER JOIN` and `FULL OUTER JOIN` are not supported
+- **Field display names (FileMaker 26.1.1+):** a field whose Advanced Options set an `fm_sql`
+  display name shows that name in SQL column headings, and the name can stand in for the real
+  field name in queries, ExecuteSQL included. A query written with display names fails where
+  it's evaluated by an older FileMaker, so use the real field names in anything that runs on
+  pre-26.1.1 clients or hosts.
 
 ---
 

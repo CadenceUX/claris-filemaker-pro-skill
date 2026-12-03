@@ -878,18 +878,45 @@ JSONMakeArray ( ValueListItems ( Get(FileName) ; "Status Values" ) ; ¶ ; JSONSt
 
 # FileMaker AI Functions — Syntax & Examples
 
-## CreateToolDefinitions ( provider ; functionName {; functionName...} )
+## GetToolDefinitions ( provider ; functionName {; functionName } )
 
-FileMaker 26.1+. Returns JSON tool definitions for the named custom functions, formatted for
-one model provider: `OpenAI`, `Anthropic`, `Cohere`, `Google` or `Custom`. The definitions come
-from each custom function's name, parameters and the descriptions 26.1 lets you attach to the
-function and its parameters, so write those first. Claris's materials also show the name
-`GetToolDefinitions`; the 26.1.1 engine accepts both. There's no Claris Help page yet (checked
-2026-11-18): fetch it before relying on the exact output shape.
+FileMaker 26.1+. Returns a JSON array of tool definitions, one for each named custom function in
+the current file, in the order given, formatted for one model provider: `OpenAI`, `Anthropic`,
+`Cohere` or `Google` (not case-sensitive). Use the result in the **Tool Definitions** option of
+`Generate Response from Model`. Claris page:
+https://help.claris.com/en/pro-help/content/gettooldefinitions.html
+
+Each definition comes from the custom function itself: its name is the tool name, its
+**Function description** (Edit Custom Function, new in 26.1) is the tool description, and each
+**Parameter description** describes that parameter. Every parameter is typed `string` and
+required. A missing description becomes an empty string, so write the descriptions first: they
+are what the model reads. Keep tool function names to A-Z, a-z, 0-9, `_` and `-`, since some
+providers reject other characters.
+
+Returns `?` for an unsupported provider or a name that isn't a custom function in the file.
+Claris's early 26.1 material called this `CreateToolDefinitions` and listed a `Custom`
+provider; the released function is `GetToolDefinitions` with four providers. The 26.1.1 engine
+still evaluates `CreateToolDefinitions` the same way, but write `GetToolDefinitions`.
 
 ```
-CreateToolDefinitions ( "Anthropic" ; "CalculateTax" ; "FormatAddress" )
-// → JSON tool definitions for the two custom functions, in Anthropic's tool format
+GetToolDefinitions ( "Anthropic" ; "CityHasSalesOffice" )
+// → JSON like this, in a file that has that custom function and its descriptions:
+//   [
+//     {
+//       "description": "Check whether we have a sales office in a city. Returns yes or no.",
+//       "input_schema": {
+//         "additionalProperties": false,
+//         "properties": { "city": { "description": "The name of a city", "type": "string" } },
+//         "required": [ "city" ],
+//         "type": "object"
+//       },
+//       "name": "CityHasSalesOffice",
+//       "strict": true
+//     }
+//   ]
+// Evaluated on the FileMaker engine (ADK 0.18.0, engine 26.1.1). "OpenAI" wraps the same
+// content as { "type": "function", "function": { "name", "description", "parameters" } }
+// (Claris's example). "Custom" returned [ null ] on this engine, not "?": test the result.
 ```
 
 Source: https://help.claris.com/en/pro-help/content/artificial-intelligence-functions.html  

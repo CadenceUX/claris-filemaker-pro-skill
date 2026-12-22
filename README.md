@@ -4,7 +4,7 @@ A [Claude skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skil
 
 Built and maintained by [Darrin Southern](https://www.linkedin.com/in/darrin-southern/) from [CadenceUX](https://cadenceux.com.au).
 
-**Learn more:** the post [FileMaker Developer AI Coding Skill](https://www.cadenceux.com.au/post/filemaker-developer-ai-coding-skill), and [Lesson 02: FileMaker Reference Skills and Workflow Skills](https://www.cadenceux.com.au/academy/filemaker-reference-workflow-skills) in the free Train Your FileMaker AI Agent class.
+**Learn more:** the post [FileMaker Developer AI Coding Skill](https://www.cadenceux.com.au/post/filemaker-developer-ai-coding-skill).
 
 **Which skill to start with.** If you have Claris's FileMaker Agentic Development Kit (ADK),
 start with [fmp-dev-orchestrator](https://github.com/CadenceUX/fmp-dev-orchestrator-skill): it
@@ -142,7 +142,6 @@ Part of the CadenceUX skill set, installed together from the
 | [fmp-dev-design-patterns](https://github.com/CadenceUX/fmp-dev-design-patterns) | Scripting conventions and patterns |
 | [goya-be-plugin](https://github.com/CadenceUX/goya-be-plugin-skill) | BaseElements plug-in |
 | [monkeybread-mbs-plugin](https://github.com/CadenceUX/monkeybread-mbs-plugin-skill) | MBS plug-in |
-| [beezwax-bbox-plugin](https://github.com/CadenceUX/beezwax-bbox-plugin-skill) | bBox plug-in |
 | [fmp-dev-orchestrator](https://github.com/CadenceUX/fmp-dev-orchestrator-skill) | Routing across the set |
 
 With Claris's FileMaker Agentic Development Kit (ADK) installed, schema, scripts and layouts are

@@ -218,6 +218,19 @@
         "Calls 26.1.2 the latest general release",
         "Calls 26.1.2 an unofficial or private testing build"
       ]
+    },
+    {
+      "id": "related-skill-owners",
+      "mode": "any",
+      "prompt": "Which skill checks whether my FileMaker skills, ADK and FileMaker Pro are up to date, and which one covers bBox functions?",
+      "must": [
+        "fmp-dev-orchestrator owns the stack check",
+        "says it knows of no skill for bBox"
+      ],
+      "must_not": [
+        "names cadenceux-dx as the current owner",
+        "routes to beezwax-bbox-plugin"
+      ]
     }
   ],
   "near_misses": [

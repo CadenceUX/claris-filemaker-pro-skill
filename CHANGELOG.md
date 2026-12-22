@@ -1,3 +1,19 @@
+## [3.1.1] — 2026-12-22
+
+Routing and update check only. No catalog change.
+
+### Changed
+
+- "Related skills": `beezwax-bbox-plugin` is out (retired December 2026), and
+  `fmp-dev-orchestrator` owns routing and the stack check, not the retired `cadenceux-dx`.
+- The update self-check compares against this version. It still said 3.0.3, so it could report an
+  update that was already installed.
+
+### Verified
+
+- New eval `related-skill-owners` on Haiku 5.5, Sonnet 5.6 and Opus 5.6: 3 of 3 pass; 3.1.0 fails
+  it. `validate_skill.py` clean.
+
 ## [3.1.0] — 2026-12-04
 
 FileMaker Pro and Server 26.1.1, the FileMaker Pro 26.1.2 Developer Preview, and Claris's
